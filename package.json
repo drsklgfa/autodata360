@@ -2,7 +2,7 @@
     "name":  "autodata-360-commercial",
     "version":  "1.1.0",
     "private":  true,
-    "description":  "Plataforma comercial de inteligÃªncia e consulta veicular com pagamento PIX, processamento assÃ­ncrono e AutoScore.",
+    "description":  "Plataforma comercial de inteligÃƒÂªncia e consulta veicular com pagamento PIX, processamento assÃƒÂ­ncrono e AutoScore.",
     "engines":  {
                     "node":  "\u003e=22"
                 },
@@ -28,6 +28,10 @@
                       "@nestjs/common":  "11.1.28",
                       "@nestjs/core":  "11.1.28",
                       "@nestjs/platform-express":  "11.1.28",
-                      "@nestjs/mapped-types":  "2.1.1"
+                      "@nestjs/mapped-types":  "2.1.1",
+                      "react":  "18.2.0",
+                      "react-dom":  "18.2.0",
+                      "@types/react":  "18.2.0",
+                      "@types/react-dom":  "18.2.0"
                   }
 }
