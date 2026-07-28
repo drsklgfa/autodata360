@@ -1,0 +1,318 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CLIENT
+  B2B
+  ADMIN
+}
+
+enum OrganizationRole {
+  OWNER
+  MANAGER
+  ANALYST
+  VIEWER
+}
+
+enum ProductCode {
+  ESSENCIAL
+  COMPLETO
+}
+
+enum OrderStatus {
+  CREATED
+  AWAITING_PAYMENT
+  PAID
+  QUEUED
+  PROCESSING
+  PARTIALLY_COMPLETED
+  READY
+  FAILED
+  EXPIRED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  EXPIRED
+  REFUNDED
+  CANCELLED
+}
+
+enum ReportStatus {
+  PENDING
+  PROCESSING
+  PARTIALLY_COMPLETED
+  READY
+  FAILED
+}
+
+enum ProviderCallStatus {
+  PENDING
+  RUNNING
+  SUCCESS
+  NO_DATA
+  TIMEOUT
+  FAILED
+  BLOCKED_BY_BUDGET
+  NOT_CONFIGURED
+}
+
+enum CreditMovementType {
+  CREDIT
+  DEBIT
+  REFUND
+  ADJUSTMENT
+}
+
+model User {
+  id             String               @id @default(cuid())
+  name           String
+  email          String               @unique
+  phone          String?
+  passwordHash   String?
+  role           UserRole             @default(CLIENT)
+  emailVerified  Boolean              @default(false)
+  isActive       Boolean              @default(true)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  orders         Order[]
+  refreshTokens  RefreshToken[]
+  memberships    OrganizationMember[]
+  auditLogs      AuditLog[]            @relation("AuditActor")
+  @@index([role, createdAt])
+}
+
+model Organization {
+  id             String               @id @default(cuid())
+  name           String
+  legalName      String?
+  taxId          String?              @unique
+  customPriceJson Json?
+  monthlyLimit   Int?
+  isActive       Boolean              @default(true)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  members        OrganizationMember[]
+  wallet         CreditWallet?
+  orders         Order[]
+}
+
+model OrganizationMember {
+  id             String           @id @default(cuid())
+  organizationId String
+  userId         String
+  role           OrganizationRole @default(ANALYST)
+  createdAt      DateTime         @default(now())
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([organizationId, userId])
+}
+
+model Product {
+  id                       String      @id @default(cuid())
+  code                     ProductCode @unique
+  name                     String
+  description              String
+  priceCents               Int
+  maxProviderCostCents     Int
+  enabled                  Boolean     @default(true)
+  providerStrategyJson     Json
+  featuresJson             Json
+  createdAt                DateTime    @default(now())
+  updatedAt                DateTime    @updatedAt
+  orders                   Order[]
+}
+
+model Vehicle {
+  id             String    @id @default(cuid())
+  licensePlate   String    @unique
+  renavam        String?
+  chassis        String?
+  staticDataJson Json?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  orders         Order[]
+  reports        Report[]
+  @@index([licensePlate])
+}
+
+model Order {
+  id                   String       @id @default(cuid())
+  publicId             String       @unique
+  accessTokenHash      String
+  userId               String
+  organizationId       String?
+  vehicleId            String
+  productId            String
+  totalCents           Int
+  currency             String       @default("BRL")
+  status               OrderStatus  @default(CREATED)
+  consentVersion       String
+  consentAcceptedAt    DateTime
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+  user                 User         @relation(fields: [userId], references: [id])
+  organization         Organization? @relation(fields: [organizationId], references: [id])
+  vehicle              Vehicle      @relation(fields: [vehicleId], references: [id])
+  product              Product      @relation(fields: [productId], references: [id])
+  payment              Payment?
+  report               Report?
+  idempotencyKeys      IdempotencyKey[]
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Payment {
+  id                 String        @id @default(cuid())
+  orderId            String        @unique
+  provider           String
+  externalId         String?       @unique
+  externalReference  String        @unique
+  amountCents        Int
+  status             PaymentStatus @default(PENDING)
+  qrCodeBase64       String?
+  pixCopyPaste       String?
+  expiresAt          DateTime?
+  confirmedAt        DateTime?
+  rawStatus          String?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  order              Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  events             PaymentEvent[]
+  @@index([status, expiresAt])
+}
+
+model PaymentEvent {
+  id                 String   @id @default(cuid())
+  paymentId          String?
+  provider           String
+  externalEventId    String
+  eventType          String
+  payloadHash        String
+  payloadJson        Json
+  processingStatus   String
+  errorMessage       String?
+  receivedAt         DateTime @default(now())
+  processedAt        DateTime?
+  payment            Payment? @relation(fields: [paymentId], references: [id])
+  @@unique([provider, externalEventId])
+  @@index([processingStatus, receivedAt])
+}
+
+model Report {
+  id             String       @id @default(cuid())
+  publicId       String       @unique
+  orderId        String       @unique
+  vehicleId      String
+  status         ReportStatus @default(PENDING)
+  autoscoreScore Int?
+  scoreVersion   String?
+  reportJson     Json?
+  pdfObjectKey   String?
+  generatedAt    DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  order          Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  vehicle        Vehicle      @relation(fields: [vehicleId], references: [id])
+  sources        ReportSource[]
+  @@index([status, createdAt])
+}
+
+model ReportSource {
+  id             String             @id @default(cuid())
+  reportId       String
+  providerName   String
+  status         ProviderCallStatus
+  confidence     Int?
+  costCents      Int                @default(0)
+  responseTimeMs Int?
+  dataJson       Json?
+  errorMessage   String?
+  consultedAt    DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  report         Report             @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  @@unique([reportId, providerName])
+}
+
+model ApiLog {
+  id             String   @id @default(cuid())
+  providerName   String
+  endpoint       String
+  costCents      Int      @default(0)
+  statusCode     Int?
+  status         String
+  responseTimeMs Int?
+  correlationId  String?
+  createdAt      DateTime @default(now())
+  @@index([providerName, createdAt])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  ipAddress   String?
+  userAgent   String?
+  metadataJson Json?
+  createdAt   DateTime @default(now())
+  actor       User?    @relation("AuditActor", fields: [actorUserId], references: [id])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, expiresAt])
+}
+
+model IdempotencyKey {
+  id           String   @id @default(cuid())
+  key          String   @unique
+  orderId      String
+  requestHash  String
+  responseJson Json?
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+model CreditWallet {
+  id             String           @id @default(cuid())
+  organizationId String           @unique
+  balanceCents   Int              @default(0)
+  updatedAt      DateTime         @updatedAt
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  movements      CreditMovement[]
+}
+
+model CreditMovement {
+  id          String             @id @default(cuid())
+  walletId    String
+  type        CreditMovementType
+  amountCents Int
+  reference   String?
+  metadataJson Json?
+  createdAt   DateTime           @default(now())
+  wallet      CreditWallet       @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  @@index([walletId, createdAt])
+}

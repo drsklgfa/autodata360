@@ -1,0 +1,27 @@
+{
+  "name": "autodata-360-commercial",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Plataforma comercial de inteligência e consulta veicular com pagamento PIX, processamento assíncrono e AutoScore.",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run db:generate && npm run build -w @autodata/shared && npm run build -w @autodata/api && npm run build -w @autodata/worker && npm run build -w @autodata/web",
+    "typecheck": "npm run db:generate && npm run build -w @autodata/shared && npm run typecheck -w @autodata/api && npm run typecheck -w @autodata/worker && npm run typecheck -w @autodata/web",
+    "test": "npm run build -w @autodata/shared && npm run test -w @autodata/shared && npm run test -w @autodata/api && npm run test -w @autodata/worker",
+    "db:generate": "npm run prisma:generate -w @autodata/database",
+    "db:migrate": "npm run prisma:migrate -w @autodata/database",
+    "db:deploy": "npm run prisma:deploy -w @autodata/database",
+    "db:seed": "npm run prisma:seed -w @autodata/database",
+    "format": "prettier --write .",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "prettier": "3.4.0"
+  }
+}

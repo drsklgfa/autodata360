@@ -1,0 +1,5 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "cd ../.. && npm run build -w @autodata/shared && npm run build -w @autodata/web",
+  "installCommand": "cd ../.. && npm install"
+}

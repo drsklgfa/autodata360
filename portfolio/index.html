@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07101f" />
+  <meta name="description" content="Demonstração interativa do AutoData 360°, plataforma de inteligência veicular com PIX, processamento assíncrono e AutoScore." />
+  <meta property="og:title" content="AutoData 360° — Demonstração" />
+  <meta property="og:description" content="Conheça a experiência completa de consulta veicular em uma demonstração segura com dados fictícios." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-card.png" />
+  <title>AutoData 360° — Demonstração</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="demo-banner" role="status">
+    <span class="demo-dot"></span>
+    AMBIENTE DE PORTFÓLIO · DADOS E PAGAMENTO 100% SIMULADOS
+  </div>
+
+  <header class="site-header container">
+    <a class="brand" href="#top" aria-label="AutoData 360° — início">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img"><path d="M8 29.5 13.8 17a5 5 0 0 1 4.5-2.8h11.4a5 5 0 0 1 4.5 2.8L40 29.5V38a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H15v2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-8.5Z"/><path d="M13 29h22M17 20h14M14 31.5h3M31 31.5h3"/></svg>
+      </span>
+      <span><strong>AutoData</strong> <b>360°</b></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#demo">Demonstração</a>
+      <a href="#produto">Produto</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#seguranca">Segurança</a>
+    </nav>
+    <a class="button button-small button-ghost" href="#demo">Testar agora</a>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="pulse"></span> Inteligência veicular em minutos</span>
+        <h1>Decisões mais seguras começam com <span>dados claros.</span></h1>
+        <p>Uma experiência comercial completa para transformar informações veiculares dispersas em um laudo visual, rastreável e fácil de entender.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#demo">Iniciar demonstração <span aria-hidden="true">→</span></a>
+          <a class="button button-link" href="#arquitetura">Explorar arquitetura</a>
+        </div>
+        <div class="trust-row" aria-label="Diferenciais">
+          <span>✓ PIX protegido</span>
+          <span>✓ AutoScore explicável</span>
+          <span>✓ LGPD por design</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Prévia do painel AutoData 360°">
+        <div class="dashboard-shell">
+          <div class="window-bar"><i></i><i></i><i></i><span>Relatório #AD360-2026-001</span></div>
+          <div class="dashboard-grid">
+            <div class="vehicle-card">
+              <div class="vehicle-head"><span class="mini-label">VEÍCULO ANALISADO</span><span class="status-pill status-ok">Concluído</span></div>
+              <div class="vehicle-name"><span class="vehicle-icon">▰</span><div><strong>Volkswagen Golf GTI</strong><small>2020 · São Paulo/SP</small></div></div>
+              <div class="plate">ABC1D23</div>
+            </div>
+            <div class="score-card">
+              <div class="score-ring"><span>82</span><small>/100</small></div>
+              <div><span class="mini-label">AUTOSCORE</span><strong>Baixo risco</strong><small>8 fontes verificadas</small></div>
+            </div>
+            <div class="metric-card"><span>Restrições</span><strong>0</strong><small class="positive">Nenhuma encontrada</small></div>
+            <div class="metric-card"><span>Histórico</span><strong>8</strong><small>fontes consolidadas</small></div>
+          </div>
+        </div>
+        <div class="float-card float-one"><span>✓</span><div><strong>Pagamento confirmado</strong><small>Consulta liberada com segurança</small></div></div>
+        <div class="float-card float-two"><span>↗</span><div><strong>Margem protegida</strong><small>Limite de custo por fornecedor</small></div></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Indicadores do produto">
+      <div class="container stats-grid">
+        <div><strong>2</strong><span>planos comerciais</span></div>
+        <div><strong>0</strong><span>APIs pagas antes do PIX</span></div>
+        <div><strong>100</strong><span>pontos no AutoScore</span></div>
+        <div><strong>24/7</strong><span>processamento assíncrono</span></div>
+      </div>
+    </section>
+
+    <section class="demo-section container" id="demo">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Demonstração interativa</span>
+        <h2>Experimente a jornada completa.</h2>
+        <p>Todo o fluxo abaixo acontece apenas no navegador. Nenhuma consulta, cobrança ou dado real é utilizado.</p>
+      </div>
+
+      <div class="demo-layout reveal">
+        <aside class="demo-steps" aria-label="Etapas da demonstração">
+          <button class="step-button active" data-step-target="search"><span>1</span><div><strong>Consultar placa</strong><small>Validar e visualizar preview</small></div></button>
+          <button class="step-button" data-step-target="plans" disabled><span>2</span><div><strong>Escolher relatório</strong><small>Essencial ou Completo</small></div></button>
+          <button class="step-button" data-step-target="payment" disabled><span>3</span><div><strong>Simular PIX</strong><small>Pagamento demonstrativo</small></div></button>
+          <button class="step-button" data-step-target="processing" disabled><span>4</span><div><strong>Acompanhar análise</strong><small>Processamento em tempo real</small></div></button>
+          <button class="step-button" data-step-target="report" disabled><span>5</span><div><strong>Explorar laudo</strong><small>AutoScore e evidências</small></div></button>
+        </aside>
+
+        <div class="demo-stage" aria-live="polite">
+          <section class="demo-panel active" data-panel="search">
+            <div class="panel-top"><div><span class="mini-label">ETAPA 1 DE 5</span><h3>Qual veículo deseja consultar?</h3></div><span class="secure-chip">⌁ Ambiente seguro</span></div>
+            <p class="panel-description">Digite uma placa brasileira válida ou use o exemplo preparado para esta demonstração.</p>
+            <form id="plate-form" class="plate-form" novalidate>
+              <label for="plate-input">Placa do veículo</label>
+              <div class="input-row">
+                <div class="plate-field"><span>BR</span><input id="plate-input" name="plate" inputmode="text" maxlength="8" autocomplete="off" placeholder="ABC1D23" aria-describedby="plate-help plate-error" /></div>
+                <button class="button button-primary" type="submit">Consultar placa</button>
+              </div>
+              <small id="plate-help">Formatos aceitos: ABC1234 ou ABC1D23.</small>
+              <div id="plate-error" class="form-error" role="alert"></div>
+            </form>
+            <button id="sample-plate" class="sample-button" type="button"><span>⚡</span><div><strong>Usar veículo de demonstração</strong><small>Volkswagen Golf GTI 2020 · ABC1D23</small></div><span>→</span></button>
+          </section>
+
+          <section class="demo-panel" data-panel="plans">
+            <div class="panel-top"><div><span class="mini-label">ETAPA 2 DE 5</span><h3>Veículo localizado.</h3></div><span class="status-pill status-demo">Preview fictício</span></div>
+            <div class="preview-card">
+              <div class="preview-car"><span>▰</span></div>
+              <div class="preview-info"><small>PLACA <b id="preview-plate">ABC1D23</b></small><h4>Volkswagen Golf GTI</h4><p>2020 · Gasolina · São Paulo/SP</p></div>
+              <span class="preview-check">✓</span>
+            </div>
+            <h4 class="choose-title">Escolha o nível de detalhamento</h4>
+            <div class="plans-grid">
+              <button class="plan-card" type="button" data-plan="ESSENCIAL" data-price="5,90">
+                <div><span class="plan-tag">ESSENCIAL</span><h4>Visão rápida</h4><p>Para uma verificação objetiva antes de avançar na negociação.</p></div>
+                <ul><li>Identificação básica</li><li>Restrições disponíveis</li><li>Valor de referência</li><li>AutoScore resumido</li></ul>
+                <strong class="price"><small>R$</small> 5,90</strong>
+                <span class="select-plan">Selecionar Essencial</span>
+              </button>
+              <button class="plan-card featured" type="button" data-plan="COMPLETO" data-price="13,90">
+                <div class="popular">MAIS ESCOLHIDO</div>
+                <div><span class="plan-tag">COMPLETO</span><h4>Análise 360°</h4><p>Para avaliar o histórico com profundidade e evidências.</p></div>
+                <ul><li>Tudo do Essencial</li><li>Leilões e sinistros</li><li>Linha do tempo</li><li>AutoScore detalhado</li></ul>
+                <strong class="price"><small>R$</small> 13,90</strong>
+                <span class="select-plan">Selecionar Completo</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="demo-panel" data-panel="payment">
+            <div class="panel-top"><div><span class="mini-label">ETAPA 3 DE 5</span><h3>Pagamento PIX demonstrativo</h3></div><span class="status-pill status-warning">Não é uma cobrança real</span></div>
+            <div class="payment-layout">
+              <div class="qr-card" aria-label="QR Code ilustrativo"><div class="fake-qr" aria-hidden="true"></div><small>QR CODE SIMULADO</small></div>
+              <div class="payment-info">
+                <div class="order-summary"><span>Relatório <b id="payment-plan">Completo</b></span><strong>R$ <span id="payment-price">13,90</span></strong></div>
+                <label for="pix-code">PIX copia e cola demonstrativo</label>
+                <div class="copy-row"><input id="pix-code" readonly value="00020126AUTODATA360-DEMONSTRACAO-SEM-VALOR" /><button id="copy-pix" type="button">Copiar</button></div>
+                <div class="notice-box"><span>ⓘ</span><p>Na versão comercial, o worker permanece bloqueado até o gateway validar e reconfirmar o pagamento.</p></div>
+                <button id="confirm-payment" class="button button-primary button-full" type="button">Simular confirmação do PIX</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-panel" data-panel="processing">
+            <div class="processing-head"><div class="spinner" aria-hidden="true"></div><div><span class="mini-label">ETAPA 4 DE 5</span><h3>Construindo seu relatório...</h3><p>As fontes são consultadas em paralelo, respeitando custo, timeout e disponibilidade.</p></div><strong id="progress-percent">0%</strong></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div id="processing-list" class="processing-list">
+              <div data-process="0"><i></i><div><strong>Pagamento reconfirmado</strong><small>Validação de assinatura, valor e referência</small></div><span>Aguardando</span></div>
+              <div data-process="1"><i></i><div><strong>Identificação veicular</strong><small>Normalização e consolidação cadastral</small></div><span>Aguardando</span></div>
+              <div data-process="2"><i></i><div><strong>Histórico e restrições</strong><small>Consulta paralela aos provedores habilitados</small></div><span>Aguardando</span></div>
+              <div data-process="3"><i></i><div><strong>AutoScore e LGPD</strong><small>Fatores de risco e minimização de dados</small></div><span>Aguardando</span></div>
+              <div data-process="4"><i></i><div><strong>Laudo digital</strong><small>Documento final e armazenamento privado</small></div><span>Aguardando</span></div>
+            </div>
+          </section>
+
+          <section class="demo-panel" data-panel="report">
+            <div class="report-top">
+              <div><span class="mini-label">RELATÓRIO DEMONSTRATIVO</span><h3>Volkswagen Golf GTI 2020</h3><p><span id="report-plate">ABC1D23</span> · São Paulo/SP · Atualizado agora</p></div>
+              <button id="restart-demo" class="button button-ghost button-small" type="button">Refazer demo</button>
+            </div>
+            <div class="report-grid">
+              <article class="report-score">
+                <div class="large-ring"><div><strong>82</strong><small>/100</small></div></div>
+                <div><span class="risk-label">BAIXO RISCO</span><h4>Boa consistência geral</h4><p>Os dados simulados não apresentam alertas críticos. Ainda assim, confirme documentos e faça inspeção presencial.</p></div>
+              </article>
+              <article class="report-summary"><span>Fontes concluídas</span><strong>8/9</strong><small>1 fonte sem dados disponíveis</small></article>
+              <article class="report-summary"><span>Débitos / FIPE</span><strong>3,4%</strong><small>Dentro da faixa de atenção</small></article>
+            </div>
+            <div class="report-tabs" role="tablist" aria-label="Seções do laudo">
+              <button class="active" role="tab" aria-selected="true" data-report-tab="overview">Visão geral</button>
+              <button role="tab" aria-selected="false" data-report-tab="history">Histórico</button>
+              <button role="tab" aria-selected="false" data-report-tab="sources">Fontes</button>
+            </div>
+            <div class="tab-content active" data-tab-content="overview">
+              <div class="findings-grid">
+                <div class="finding positive-card"><span>✓</span><div><strong>Sem indício de grande monta</strong><small>Nenhuma ocorrência crítica identificada</small></div></div>
+                <div class="finding positive-card"><span>✓</span><div><strong>Sem restrição ativa</strong><small>Resultado demonstrativo consolidado</small></div></div>
+                <div class="finding attention-card"><span>!</span><div><strong>1 passagem em leilão</strong><small>Venda corporativa, sem dano estrutural informado</small></div></div>
+                <div class="finding neutral-card"><span>↗</span><div><strong>Quilometragem consistente</strong><small>Evolução compatível com os registros disponíveis</small></div></div>
+              </div>
+            </div>
+            <div class="tab-content" data-tab-content="history">
+              <div class="timeline">
+                <div><time>2026</time><span></span><p><strong>Consulta AutoData 360°</strong><small>8 fontes concluídas e AutoScore calculado.</small></p></div>
+                <div><time>2024</time><span></span><p><strong>Licenciamento regular</strong><small>Registro demonstrativo de atualização cadastral.</small></p></div>
+                <div><time>2022</time><span></span><p><strong>Venda corporativa</strong><small>Passagem simulada em leilão sem apontamento estrutural.</small></p></div>
+                <div><time>2020</time><span></span><p><strong>Primeiro registro</strong><small>Início fictício da linha do tempo do veículo.</small></p></div>
+              </div>
+            </div>
+            <div class="tab-content" data-tab-content="sources">
+              <div class="sources-list">
+                <div><span>Cadastro veicular</span><b class="source-ok">Concluído</b></div>
+                <div><span>Restrições e débitos</span><b class="source-ok">Concluído</b></div>
+                <div><span>Histórico de leilões</span><b class="source-ok">Concluído</b></div>
+                <div><span>Sinistros e monta</span><b class="source-ok">Concluído</b></div>
+                <div><span>Registros de quilometragem</span><b class="source-warning">Sem dados</b></div>
+              </div>
+            </div>
+            <div class="report-actions"><button class="button button-primary" type="button" id="fake-download">Visualizar PDF demonstrativo</button><span>Esta demonstração não gera documento oficial.</span></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-section" id="produto">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">Produto comercial</span><h2>Do checkout à entrega, sem improviso.</h2><p>A demonstração representa uma plataforma completa, dividida em componentes independentes e preparada para crescer.</p></div>
+        <div class="feature-grid reveal">
+          <article><span class="feature-icon">⌁</span><h3>Pagamento protegido</h3><p>PIX dinâmico, webhook idempotente e reconfirmação no gateway antes de liberar custos.</p></article>
+          <article><span class="feature-icon">⇄</span><h3>Processamento assíncrono</h3><p>Filas BullMQ, retentativas controladas, resultados parciais e isolamento de falhas.</p></article>
+          <article><span class="feature-icon">◎</span><h3>AutoScore explicável</h3><p>Nota versionada, fatores de impacto e classificação de risco compreensível.</p></article>
+          <article><span class="feature-icon">▤</span><h3>Laudo premium</h3><p>PDF privado, linha do tempo, evidências, fontes consultadas e link temporário.</p></article>
+          <article><span class="feature-icon">◫</span><h3>Painel operacional</h3><p>Receita, margem, custo por fornecedor, reprocessamento e auditoria.</p></article>
+          <article><span class="feature-icon">◇</span><h3>Estrutura B2B</h3><p>Organizações, usuários, créditos, preços personalizados e futura API comercial.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture-section container" id="arquitetura">
+      <div class="architecture-copy reveal">
+        <span class="eyebrow">Arquitetura</span><h2>Uma base técnica pensada para produção.</h2><p>Frontend, API e worker são implantados separadamente. O fluxo crítico de cobrança e custo possui múltiplas travas independentes.</p>
+        <div class="stack-list"><span>Next.js</span><span>NestJS</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>BullMQ</span><span>Asaas</span><span>R2 / S3</span></div>
+      </div>
+      <div class="architecture-map reveal" aria-label="Diagrama simplificado da arquitetura">
+        <div class="arch-node arch-web"><small>FRONTEND</small><strong>Next.js</strong></div>
+        <div class="arch-line vertical"></div>
+        <div class="arch-node arch-api"><small>BACKEND</small><strong>NestJS API</strong></div>
+        <div class="arch-fan"><i></i><i></i><i></i></div>
+        <div class="arch-bottom"><div class="arch-node"><small>DADOS</small><strong>PostgreSQL</strong></div><div class="arch-node"><small>FILA</small><strong>Redis + BullMQ</strong></div><div class="arch-node"><small>ARQUIVOS</small><strong>R2 / S3</strong></div></div>
+        <div class="arch-worker"><span>Worker</span><small>Provedores → AutoScore → PDF</small></div>
+      </div>
+    </section>
+
+    <section class="security-section" id="seguranca">
+      <div class="container security-grid">
+        <div class="security-copy reveal"><span class="eyebrow">Segurança e privacidade</span><h2>Proteções aplicadas no fluxo, não apenas no discurso.</h2><p>A versão comercial foi desenhada para reduzir exposição de dados, evitar cobrança duplicada e impedir consumo indevido de APIs.</p><a class="button button-ghost" href="#demo">Rever demonstração</a></div>
+        <div class="security-list reveal">
+          <div><span>01</span><p><strong>Zero custo antes da confirmação</strong><small>O job só entra na fila após validação e reconfirmação do pagamento.</small></p></div>
+          <div><span>02</span><p><strong>LGPD por design</strong><small>Minimização, mascaramento, retenção e auditoria de dados pessoais.</small></p></div>
+          <div><span>03</span><p><strong>Entrega privada</strong><small>PDF em bucket fechado e acesso por link temporário.</small></p></div>
+          <div><span>04</span><p><strong>Margem controlada</strong><small>Orçamento máximo por produto e fornecedor antes de cada chamada.</small></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section container reveal">
+      <div><span class="eyebrow">Projeto de portfólio</span><h2>AutoData 360° Commercial Edition</h2><p>Uma demonstração visual do produto e uma base full-stack preparada para receber credenciais, contratos e infraestrutura de produção.</p></div>
+      <a class="button button-primary" href="#demo">Abrir demonstração</a>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <a class="brand" href="#top"><span class="brand-mark small" aria-hidden="true">360</span><span><strong>AutoData</strong> <b>360°</b></span></a>
+    <p>Projeto demonstrativo. Dados fictícios, sem vínculo com bases oficiais ou veículos reais.</p>
+    <span>Commercial Edition · 2026</span>
+  </footer>
+
+  <dialog id="pdf-dialog" class="pdf-dialog">
+    <div class="pdf-modal">
+      <button class="dialog-close" type="button" aria-label="Fechar">×</button>
+      <div class="pdf-sheet">
+        <div class="pdf-head"><strong>AutoData 360°</strong><span>RELATÓRIO DEMONSTRATIVO</span></div>
+        <h3>Volkswagen Golf GTI 2020</h3><p>Placa ABC1D23 · AutoScore 82/100 · Baixo risco</p>
+        <div class="pdf-score"><strong>82</strong><div><b>Boa consistência geral</b><span>Resultado fictício para apresentação de portfólio.</span></div></div>
+        <div class="pdf-row"><span>Restrições ativas</span><b>Nenhuma encontrada</b></div>
+        <div class="pdf-row"><span>Histórico de leilão</span><b>1 registro sem dano estrutural</b></div>
+        <div class="pdf-row"><span>Fontes concluídas</span><b>8 de 9</b></div>
+        <small>Este documento é uma prévia visual e não possui validade comercial ou oficial.</small>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

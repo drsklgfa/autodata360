@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: autodata
+          POSTGRES_USER: autodata
+          POSTGRES_PASSWORD: autodata
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U autodata"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://autodata:autodata@localhost:5432/autodata
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci-access-secret-with-more-than-thirty-two-characters
+      JWT_REFRESH_SECRET: ci-refresh-secret-with-more-than-thirty-two-characters
+      ORDER_TOKEN_PEPPER: ci-order-token-pepper-with-more-than-24-characters
+      DATA_ENCRYPTION_KEY_BASE64: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      API_PUBLIC_URL: http://localhost:3001
+      WEB_PUBLIC_URL: http://localhost:3000
+      CORS_ORIGINS: http://localhost:3000
+      PAYMENT_PROVIDER: mock
+      PREVIEW_PROVIDER: demo
+      DEMO_DATA_MODE: "true"
+      S3_ENDPOINT: https://example.r2.cloudflarestorage.com
+      S3_BUCKET: test
+      S3_ACCESS_KEY_ID: test
+      S3_SECRET_ACCESS_KEY: test
+      NEXT_PUBLIC_API_URL: http://localhost:3001/v1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run db:generate
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
